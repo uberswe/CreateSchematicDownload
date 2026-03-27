@@ -18,8 +18,8 @@ import com.uberswe.createschematicdownload.*;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiComponent;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
 import net.minecraft.world.entity.player.Inventory;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -61,7 +61,7 @@ public abstract class SchematicTableScreenMixin extends AbstractSimiContainerScr
             at = @At("TAIL")
     )
     private void createschematicdownload$addUiElements(CallbackInfo ci, @Local(name = "x") int x, @Local(name = "y") int y) {
-        this.createschematicdownload$urlField = new EditBox(this.font, x + 26, y + 26, 154, 18, CommonComponents.EMPTY);
+        this.createschematicdownload$urlField = new EditBox(this.font, x + 26, y + 26, 154, 18, TextComponent.EMPTY);
         this.createschematicdownload$urlField.setMaxLength(255);
         this.createschematicdownload$urlField.setTextColor(-1);
         this.createschematicdownload$urlField.setTextColorUneditable(-1);

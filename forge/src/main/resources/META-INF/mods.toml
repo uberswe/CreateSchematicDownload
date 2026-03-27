@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "[43,)"
+loaderVersion = "[40,)"
 license = "ARR"
 issueTrackerURL="https://github.com/uberswe/CreateSchematicDownload/issues"
 
@@ -17,7 +17,7 @@ Adds an option in the schematic table to download a schematic from createmod.com
 [[dependencies.createschematicdownload]]
 modId = "forge"
 mandatory = true
-versionRange = "[43.5.0,)"
+versionRange = "[40.2.0,)"
 ordering = "NONE"
 side = "BOTH"
 
