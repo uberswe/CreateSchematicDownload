@@ -38,10 +38,7 @@ dependencies {
     annotationProcessor libs.mixin.extras
     implementation libs.forge.mixin.extras
     include libs.forge.mixin.extras
-    modImplementation(variantOf(libs.forge.create) {
-        classifier "slim"
-    }) { transitive false }
-    modImplementation libs.forge.ponder
+    modCompileOnly libs.forge.create
     modRuntimeOnly libs.bundles.forge.runtime
 
     common(project(path: ":common", configuration: "namedElements")) { transitive false }

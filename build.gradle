@@ -115,10 +115,20 @@ allprojects {
             name = "Fuzss"
             url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven"
         }
+
+        maven {
+            name = "Jitpack"
+            url = "https://jitpack.io"
+        }
     }
 
     base {
         archivesName = "createschematicdownload"
+    }
+
+    configurations.configureEach {
+        // Flywheel is no longer available on the Tterrag Maven.
+        exclude group: "com.jozufozu.flywheel", module: "flywheel-fabric-1.19.2"
     }
 
     tasks.withType(JavaCompile) {
