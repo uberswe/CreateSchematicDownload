@@ -1,29 +1,39 @@
 [versions]
 # https://parchmentmc.org/docs/getting-started
-parchment-minecraft = "1.21.1"
-parchment = "2024.11.17"
+parchment-minecraft = "1.20.1"
+parchment = "2023.09.03"
 
-# https://projects.neoforged.net/neoforged/neoforge
-neoforge = "21.1.220"
+# https://files.minecraftforge.net/
+forge = "1.20.1-47.4.5"
+
+# https://github.com/LlamaLad7/MixinExtras
+mixin-extras = "0.5.3"
 
 # https://fabricmc.net/develop
-# Fabric is disabled on 1.21.1
 fabric-loader = "0.18.4"
 
-create = "6.0.10-272"
-ponder = "1.0.81+mc1.21.1"
-flywheel = "1.0.6"
-registrate = "MC1.21-1.3.0+67"
+fabric-create = "6.0.7.0+mc1.20.1-build.1716"
+
+# https://maven.createmod.net/com/simibubi/create/create-1.20.1/
+forge-create = "6.0.8-291"
+forge-ponder = "1.0.91"
+forge-flywheel = "1.0.6-beta-266"
+forge-registrate = "MC1.20-1.3.3"
+
 
 [libraries]
-neoforge = { module = "net.neoforged:neoforge", version.ref = "neoforge" }
+forge = { module = "net.minecraftforge:forge", version.ref = "forge" }
+mixin-extras = { module = "io.github.llamalad7:mixinextras-common", version.ref = "mixin-extras" }
+forge-mixin-extras = { module = "io.github.llamalad7:mixinextras-forge", version.ref = "mixin-extras" }
 
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
 
-neoforge-create = { module = "com.simibubi.create:create-1.21.1", version.ref = "create" }
-neoforge-ponder = { module = "net.createmod.ponder:ponder-neoforge", version.ref = "ponder" }
-neoforge-flywheel = { module = "dev.engine-room.flywheel:flywheel-neoforge-1.21.1", version.ref = "flywheel" }
-neoforge-registrate = { module = "com.tterrag.registrate:Registrate", version.ref = "registrate" }
+fabric-create = { module = "com.simibubi.create:create-fabric-1.20.1", version.ref = "fabric-create" }
+
+forge-create = { module = "com.simibubi.create:create-1.20.1", version.ref = "forge-create" }
+forge-ponder = { module = "net.createmod.ponder:Ponder-Forge-1.20.1", version.ref = "forge-ponder" }
+forge-flywheel = { module = "dev.engine-room.flywheel:flywheel-forge-1.20.1", version.ref = "forge-flywheel" }
+forge-registrate = { module = "com.tterrag.registrate:Registrate", version.ref = "forge-registrate" }
 
 [bundles]
-neoforge-runtime = ["neoforge-flywheel", "neoforge-registrate"]
+forge-runtime = ["forge-flywheel", "forge-registrate"]

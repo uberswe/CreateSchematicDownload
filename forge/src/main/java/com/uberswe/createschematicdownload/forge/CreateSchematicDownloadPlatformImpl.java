@@ -1,7 +1,7 @@
-package com.uberswe.createschematicdownload.createschematicdownload.neoforge;
+package com.uberswe.createschematicdownload.forge;
 
-import com.uberswe.createschematicdownload.createschematicdownload.CreateSchematicDownload;
-import net.neoforged.fml.ModList;
+import com.uberswe.createschematicdownload.CreateSchematicDownload;
+import net.minecraftforge.fml.ModList;
 
 public class CreateSchematicDownloadPlatformImpl {
     public static String getModVersion() {

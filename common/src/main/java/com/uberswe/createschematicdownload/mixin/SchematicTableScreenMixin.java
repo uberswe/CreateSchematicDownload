@@ -1,4 +1,4 @@
-package com.uberswe.createschematicdownload.createschematicdownload.neoforge.mixin;
+package com.uberswe.createschematicdownload.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -12,9 +12,9 @@ import com.simibubi.create.foundation.gui.menu.AbstractSimiContainerScreen;
 import com.simibubi.create.foundation.gui.widget.IconButton;
 import com.simibubi.create.foundation.gui.widget.Label;
 import com.simibubi.create.foundation.gui.widget.ScrollInput;
-import com.uberswe.createschematicdownload.createschematicdownload.CreateSchematicDownload;
-import com.uberswe.createschematicdownload.createschematicdownload.SchematicDownloader;
-import com.uberswe.createschematicdownload.createschematicdownload.neoforge.DownloadIcon;
+import com.uberswe.createschematicdownload.CreateSchematicDownload;
+import com.uberswe.createschematicdownload.SchematicDownloader;
+import com.uberswe.createschematicdownload.DownloadIcon;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;

@@ -1,4 +1,4 @@
-package com.uberswe.createschematicdownload.createschematicdownload;
+package com.uberswe.createschematicdownload;
 
 import dev.architectury.injectables.annotations.ExpectPlatform;
 

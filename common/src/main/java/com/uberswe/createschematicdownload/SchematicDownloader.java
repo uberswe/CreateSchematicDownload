@@ -1,4 +1,4 @@
-package com.uberswe.createschematicdownload.createschematicdownload;
+package com.uberswe.createschematicdownload;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;

@@ -4,4 +4,5 @@ architectury {
 
 dependencies {
     modImplementation libs.fabric.loader
+    modCompileOnly libs.fabric.create
 }

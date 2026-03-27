@@ -63,7 +63,12 @@ allprojects {
 
         maven {
             name = "Flywheel Maven"
-            url = "https://maven.ithundxr.dev/snapshots"
+            url = "https://maven.ithundxr.dev/mirror"
+        }
+
+        maven {
+            name = "Tterrag Maven"
+            url = "https://maven.tterrag.com"
         }
 
         maven {
@@ -89,6 +94,26 @@ allprojects {
         maven {
             name = "Journey Map"
             url = "https://jm.gserv.me/repository/maven-public"
+        }
+
+        maven {
+            name = "DevOS Releases"
+            url = "https://mvn.devos.one/releases"
+        }
+
+        maven {
+            name = "DevOS Snapshots"
+            url = "https://mvn.devos.one/snapshots"
+        }
+
+        maven {
+            name = "Jamies White Shirt"
+            url = "https://maven.jamieswhiteshirt.com/libs-release"
+        }
+
+        maven {
+            name = "Fuzss"
+            url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven"
         }
     }
 

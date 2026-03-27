@@ -21,6 +21,7 @@ configurations {
 
 dependencies {
     modImplementation libs.fabric.loader
+    modImplementation libs.fabric.create
 
     common(project(path: ":common", configuration: "namedElements")) { transitive false }
     shadowCommon(project(path: ":common", configuration: "transformProductionFabric")) { transitive false }

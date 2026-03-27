@@ -29,5 +29,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "createschematicdownload"
 include("common")
-//include("fabric")
-include("neoforge")
+include("fabric")
+include("forge")

@@ -4,11 +4,17 @@ plugins {
 
 architectury {
     platformSetupLoomIde()
-    neoForge()
+    forge()
 }
 
 base {
-    archivesName = "createschematicdownload-neoforge"
+    archivesName = "createschematicdownload-forge"
+}
+
+loom {
+    forge {
+        mixinConfig "createschematicdownload.mixins.json"
+    }
 }
 
 configurations {
@@ -16,35 +22,39 @@ configurations {
     shadowCommon
     compileClasspath.extendsFrom common
     runtimeClasspath.extendsFrom common
-    developmentNeoForge.extendsFrom common
+    developmentForge.extendsFrom common
 }
 
 repositories {
     maven {
-        name = "NeoForge"
-        url = "https://maven.neoforged.net/releases"
+        name = "Forge"
+        url = "https://maven.minecraftforge.net"
     }
 }
 
 dependencies {
-    neoForge libs.neoforge
-    modImplementation(variantOf(libs.neoforge.create) {
+    forge libs.forge
+    compileOnly libs.mixin.extras
+    annotationProcessor libs.mixin.extras
+    implementation libs.forge.mixin.extras
+    include libs.forge.mixin.extras
+    modImplementation(variantOf(libs.forge.create) {
         classifier "slim"
     }) { transitive false }
-    modImplementation libs.neoforge.ponder
-    modRuntimeOnly libs.bundles.neoforge.runtime
+    modImplementation libs.forge.ponder
+    modRuntimeOnly libs.bundles.forge.runtime
+
     common(project(path: ":common", configuration: "namedElements")) { transitive false }
-    shadowCommon(project(path: ":common", configuration: "transformProductionNeoForge")) { transitive false }
+    shadowCommon(project(path: ":common", configuration: "transformProductionForge")) { transitive false }
 }
 
 processResources {  
     def substitutions = [  
             "version"             : project.version,
             "minecraft_version"   : project.minimum_minecraft_version,
-            "neoforge_version"    : project.minimum_minecraft_version.substring(2),
     ]
 
-    filesMatching("META-INF/neoforge.mods.toml") {
+    filesMatching("META-INF/mods.toml") {
         expand substitutions
     }
 

@@ -1,6 +1,6 @@
 modLoader = "javafml"
-loaderVersion = "[1,)"
-license = "MIT"
+loaderVersion = "[47,)"
+license = "ARR"
 issueTrackerURL="https://github.com/uberswe/CreateSchematicDownload/issues"
 
 [[mods]]
@@ -15,18 +15,15 @@ Adds an option in the schematic table to download a schematic from createmod.com
 '''
 
 [[dependencies.createschematicdownload]]
-modId = "neoforge"
-type = "required"
-versionRange = "[${neoforge_version},)"
+modId = "forge"
+mandatory = true
+versionRange = "[47.4.0,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.createschematicdownload]]
 modId = "minecraft"
-type = "required"
+mandatory = true
 versionRange = "[${minecraft_version},)"
 ordering = "NONE"
 side = "BOTH"
-
-[[mixins]]
-config = "createschematicdownload.neoforge.mixins.json"

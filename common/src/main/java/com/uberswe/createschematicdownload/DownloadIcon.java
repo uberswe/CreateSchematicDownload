@@ -1,6 +1,5 @@
-package com.uberswe.createschematicdownload.createschematicdownload.neoforge;
+package com.uberswe.createschematicdownload;
 
-import com.uberswe.createschematicdownload.createschematicdownload.CreateSchematicDownload;
 import net.createmod.catnip.gui.element.ScreenElement;
 import net.minecraft.client.gui.GuiGraphics;
 

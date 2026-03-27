@@ -1,6 +1,6 @@
-package com.uberswe.createschematicdownload.createschematicdownload.fabric;
+package com.uberswe.createschematicdownload.fabric;
 
-import com.uberswe.createschematicdownload.createschematicdownload.CreateSchematicDownload;
+import com.uberswe.createschematicdownload.CreateSchematicDownload;
 import net.fabricmc.api.ModInitializer;
 
 public class CreateSchematicDownloadFabric implements ModInitializer {
