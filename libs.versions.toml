@@ -20,7 +20,6 @@ forge-ponder = "1.0.91"
 forge-flywheel = "1.0.6-beta-266"
 forge-registrate = "MC1.20-1.3.3"
 
-
 [libraries]
 forge = { module = "net.minecraftforge:forge", version.ref = "forge" }
 mixin-extras = { module = "io.github.llamalad7:mixinextras-common", version.ref = "mixin-extras" }

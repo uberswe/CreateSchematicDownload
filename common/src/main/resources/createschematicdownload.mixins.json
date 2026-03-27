@@ -3,10 +3,13 @@
   "minVersion": "0.8",
   "package": "com.uberswe.createschematicdownload.mixin",
   "compatibilityLevel": "JAVA_17",
+  "plugin": "com.uberswe.createschematicdownload.mixin.MixinPlugin",
   "mixins": [
   ],
   "client": [
-    "SchematicTableScreenMixin"
+    "SchematicTableScreenMixin",
+    "SchematicTableScreenMixin05x",
+    "SchematicTableScreenMixin60x"
   ],
   "server": [
   ],

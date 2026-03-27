@@ -12,9 +12,7 @@ import com.simibubi.create.foundation.gui.menu.AbstractSimiContainerScreen;
 import com.simibubi.create.foundation.gui.widget.IconButton;
 import com.simibubi.create.foundation.gui.widget.Label;
 import com.simibubi.create.foundation.gui.widget.ScrollInput;
-import com.uberswe.createschematicdownload.CreateSchematicDownload;
-import com.uberswe.createschematicdownload.SchematicDownloader;
-import com.uberswe.createschematicdownload.DownloadIcon;
+import com.uberswe.createschematicdownload.*;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
@@ -25,11 +23,10 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+// Applied on all versions of Create
 @Mixin(SchematicTableScreen.class)
 public abstract class SchematicTableScreenMixin extends AbstractSimiContainerScreen<SchematicTableMenu> {
     @Shadow
@@ -59,7 +56,7 @@ public abstract class SchematicTableScreenMixin extends AbstractSimiContainerScr
             method = "init",
             at = @At("TAIL")
     )
-    private void createschematicdownload$addUrlField(CallbackInfo ci, @Local(name = "x") int x, @Local(name = "y") int y) {
+    private void createschematicdownload$addUiElements(CallbackInfo ci, @Local(name = "x") int x, @Local(name = "y") int y) {
         this.createschematicdownload$urlField = new EditBox(this.font, x + 26, y + 26, 154, 18, CommonComponents.EMPTY);
         this.createschematicdownload$urlField.setMaxLength(255);
         this.createschematicdownload$urlField.setTextColor(-1);
@@ -75,8 +72,8 @@ public abstract class SchematicTableScreenMixin extends AbstractSimiContainerScr
         });
         this.addRenderableWidget(this.createschematicdownload$urlField);
 
-        this.createschematicdownload$modeButton = new IconButton(x + 208, y + 11, AllIcons.I_OPEN_FOLDER);
-        this.createschematicdownload$modeButton.withCallback(this::createschematicdownload$toggleMode);
+        this.createschematicdownload$modeButton = IconButtonUtil.createIconButton(x + 207, y + 11, IconButtonUtil.createScreenElement(AllIcons.I_OPEN_FOLDER));
+        IconButtonUtil.setButtonCallback(this.createschematicdownload$modeButton, this::createschematicdownload$toggleMode);
         this.addRenderableWidget(this.createschematicdownload$modeButton);
 
         // Sets up all the visibilities of the elements without duplicating logic.
@@ -123,24 +120,10 @@ public abstract class SchematicTableScreenMixin extends AbstractSimiContainerScr
         this.createschematicdownload$urlField.visible = this.createschematicdownload$urlField.active = !localMode;
 
         this.createschematicdownload$modeButton.setToolTip(localMode ? CreateSchematicDownload.DOWNLOAD_SCHEMATIC_TOOLTIP : CreateSchematicDownload.CHOOSE_SCHEMATIC_TOOLTIP);
-        this.createschematicdownload$modeButton.setIcon(localMode ? new DownloadIcon() : AllIcons.I_OPEN_FOLDER);
+        IconButtonUtil.setButtonIcon(this.createschematicdownload$modeButton, IconButtonUtil.createScreenElement(localMode ? new DownloadIcon() : AllIcons.I_OPEN_FOLDER));
     }
 
-    @ModifyConstant(
-            method = "init",
-            constant = @Constant(intValue = 206)
-    )
-    private int createschematicdownload$patchRefreshButtonX(int x) {
-        return x + 2;
-    }
 
-    @ModifyConstant(
-            method = "init",
-            constant = @Constant(intValue = 21, ordinal = 2)
-    )
-    private int createschematicdownload$patchRefreshButtonY(int y) {
-        return 32;
-    }
 
     @WrapOperation(
             method = "renderBg",
@@ -166,7 +149,7 @@ public abstract class SchematicTableScreenMixin extends AbstractSimiContainerScr
     )
     private void createschematicdownload$patchRender(AllGuiTextures instance, GuiGraphics graphics, int x, int y, Operation<Void> original) {
         if (instance == AllGuiTextures.SCHEMATIC_TABLE && this.createschematicdownload$urlField.isVisible()) {
-            graphics.blit(CreateSchematicDownload.TABLE_TEXTURE, x, y, 0, 0, AllGuiTextures.SCHEMATIC_TABLE.getWidth(), AllGuiTextures.SCHEMATIC_TABLE.getHeight());
+            graphics.blit(CreateSchematicDownload.TABLE_TEXTURE, x, y, 0, 0, 214, 85);
         } else {
             original.call(instance, graphics, x, y);
         }

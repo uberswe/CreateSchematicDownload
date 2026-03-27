@@ -72,7 +72,7 @@ public class SchematicDownloader {
 
     private static JsonObject buildRequestBody(Minecraft minecraft, String slug, long timestamp) throws NoSuchAlgorithmException, InvalidKeyException {
         String username = minecraft.player != null ? minecraft.player.getGameProfile().getName() : "Unknown";
-        String message = timestamp + ":" + CreateSchematicDownloadPlatform.getModVersion() + ":" + username + ":" + slug;
+        String message = timestamp + ":" + CreateSchematicDownloadPlatform.getModVersion(CreateSchematicDownload.MOD_ID) + ":" + username + ":" + slug;
 
         JsonObject body = new JsonObject();
         body.addProperty("message", message);

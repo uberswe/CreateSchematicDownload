@@ -4,8 +4,8 @@ import com.uberswe.createschematicdownload.CreateSchematicDownload;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod(CreateSchematicDownload.MOD_ID)
-public class CreateSchematicDownloadNeoForge {
-    public CreateSchematicDownloadNeoForge() {
+public class CreateSchematicDownloadForge {
+    public CreateSchematicDownloadForge() {
         CreateSchematicDownload.init();
     }
 }
